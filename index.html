@@ -1,0 +1,1024 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bhondu ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Caveat:wght@500;600&display=swap');
+
+:root {
+  --red:#a8323b;
+  --dark:#70242c;
+  --cream:#fff8ed;
+  --pink:#f4d5d1;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  text-align:center;
+  font-family:'Playfair Display',serif;
+}
+
+h1 { font-size:clamp(30px,8vw,52px); }
+h2 { font-size:28px; }
+p { line-height:1.6; }
+
+.small,.handwritten {
+  font-family:'Caveat',cursive;
+  font-size:25px;
+}
+
+button {
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:25px;
+  padding:12px 21px;
+  margin:8px;
+  font-family:inherit;
+  font-size:15px;
+  cursor:pointer;
+}
+
+button:hover { background:var(--dark); }
+
+.page {
+  display:none;
+  min-height:100vh;
+  padding:38px 15px 80px;
+  animation:appear .5s ease;
+}
+
+.page.active { display:block; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.paper {
+  max-width:620px;
+  margin:22px auto;
+  padding:24px;
+  background:#fffaf0;
+  border:1px solid #ead8c5;
+  box-shadow:0 5px 18px #70242c20;
+  border-radius:5px;
+}
+
+.check {
+  background-color:#fff;
+  background-image:
+  linear-gradient(45deg,#e9b5b5 25%,transparent 25%),
+  linear-gradient(-45deg,#e9b5b5 25%,transparent 25%),
+  linear-gradient(45deg,transparent 75%,#e9b5b5 75%),
+  linear-gradient(-45deg,transparent 75%,#e9b5b5 75%);
+  background-size:32px 32px;
+  background-position:0 0,0 16px,16px -16px,-16px 0;
+  border:8px solid white;
+}
+
+.envelope {
+  width:min(290px,85vw);
+  height:185px;
+  background:#e8b9ad;
+  margin:75px auto 25px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 10px 25px #70242c30;
+  border-radius:5px;
+}
+
+.envelope:before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  border-left:145px solid transparent;
+  border-right:145px solid transparent;
+  border-top:110px solid #c77b7e;
+  z-index:2;
+}
+
+.envelope:after {
+  content:"♥";
+  position:absolute;
+  top:75px;
+  left:calc(50% - 20px);
+  font-size:40px;
+  color:white;
+  z-index:3;
+}
+
+.ribbon {
+  position:absolute;
+  height:100%;
+  width:22px;
+  background:var(--red);
+  left:calc(50% - 11px);
+  z-index:4;
+}
+
+.bow {
+  position:absolute;
+  top:55px;
+  left:calc(50% - 22px);
+  font-size:45px;
+  z-index:5;
+}
+
+.photo {
+  width:160px;
+  height:180px;
+  margin:20px auto;
+  background:#f2d7d0;
+  border:8px solid white;
+  box-shadow:0 4px 12px #70242c30;
+  display:grid;
+  place-items:center;
+  font-family:'Caveat',cursive;
+  font-size:20px;
+  overflow:hidden;
+}
+
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.balloon {
+  display:inline-block;
+  background:#d85b62;
+  color:white;
+  border-radius:50%;
+  padding:15px;
+  box-shadow:inset -5px -6px 10px #70242c40;
+  font-size:25px;
+}
+
+.heart-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  max-width:370px;
+  margin:25px auto;
+}
+
+.heart-grid .photo {
+  width:100%;
+  height:140px;
+  margin:0;
+}
+
+/* 18 WISH NOTES */
+
+.wish-board {
+  max-width:700px;
+  margin:25px auto;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+
+.wish-note {
+  min-height:105px;
+  background:#fff0d9;
+  border:1px solid #d9bda3;
+  box-shadow:2px 4px 9px #70242c20;
+  color:var(--dark);
+  border-radius:3px;
+  padding:12px 5px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-family:'Caveat',cursive;
+  font-size:21px;
+  transform:rotate(-3deg);
+}
+
+.wish-note:nth-child(even) {
+  transform:rotate(3deg);
+  background:#f8e2df;
+}
+
+.wish-note:nth-child(3n) {
+  transform:rotate(-1deg);
+  background:#fffaf0;
+}
+
+.wish-note.opened {
+  background:#e8c4bd;
+  border:2px solid var(--red);
+}
+
+.wish-note span {
+  font-size:25px;
+}
+
+#openedCount {
+  font-family:'Caveat',cursive;
+  font-size:23px;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#301216b8;
+  z-index:30;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.modal.show { display:flex; }
+
+.modal-paper {
+  background:#fff8ed;
+  padding:30px 22px;
+  max-width:390px;
+  width:100%;
+  box-shadow:0 10px 30px #0004;
+  border:2px solid #d9bda3;
+  animation:appear .35s ease;
+}
+
+.modal-paper p {
+  font-family:'Caveat',cursive;
+  font-size:27px;
+}
+
+/* CAKE AND CANDLES */
+
+.cake-area {
+  width:min(350px,94vw);
+  margin:35px auto 15px;
+  position:relative;
+  touch-action:pan-y;
+  user-select:none;
+}
+
+.plate {
+  height:22px;
+  width:100%;
+  background:#e4d3c5;
+  border-radius:50%;
+  box-shadow:0 5px 8px #70242c30;
+  position:absolute;
+  bottom:0;
+}
+
+.cake-body {
+  position:relative;
+  height:175px;
+  margin:0 12px 10px;
+  border-radius:50% 50% 13px 13px / 30% 30% 10px 10px;
+  background:linear-gradient(#fff0dc 0 17%,#e6a3a0 18% 24%,#fff0dc 25% 100%);
+  border:3px solid #d89b91;
+  box-shadow:inset 0 -12px 0 #e7b2a4;
+  overflow:visible;
+}
+
+.cake-body:before {
+  content:"";
+  position:absolute;
+  width:100%;
+  height:55px;
+  top:-3px;
+  left:-3px;
+  border:3px solid #d89b91;
+  border-radius:50%;
+  background:#fff1df;
+}
+
+.cake-body.cut {
+  animation:splitCake .8s forwards;
+}
+
+@keyframes splitCake {
+  to { transform:scale(.95) rotate(-2deg); }
+}
+
+.cake-half {
+  position:absolute;
+  top:0;
+  width:50%;
+  height:100%;
+  z-index:2;
+  pointer-events:none;
+}
+
+.cake-half.left {
+  left:0;
+  border-right:1px dashed #b97870;
+  border-radius:50% 0 0 12px;
+}
+
+.cake-half.right {
+  right:0;
+  border-radius:0 50% 12px 0;
+}
+
+.cake-area.sliced .cake-half.left {
+  animation:leftPiece .8s forwards;
+}
+
+.cake-area.sliced .cake-half.right {
+  animation:rightPiece .8s forwards;
+}
+
+@keyframes leftPiece {
+  to { transform:translate(-13px,5px) rotate(-5deg); }
+}
+
+@keyframes rightPiece {
+  to { transform:translate(13px,5px) rotate(5deg); }
+}
+
+.candle {
+  position:absolute;
+  width:10px;
+  height:43px;
+  background:repeating-linear-gradient(
+    45deg,#fff 0 5px,#d95b62 5px 9px
+  );
+  border-radius:3px;
+  z-index:5;
+  transform:translate(-50%,-50%);
+  border:1px solid #d39c8c;
+  cursor:pointer;
+  padding:0;
+  margin:0;
+}
+
+.candle .flame {
+  position:absolute;
+  width:12px;
+  height:17px;
+  background:#ffb33e;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  top:-18px;
+  left:-2px;
+  box-shadow:0 0 12px #ffad36;
+  animation:flicker .45s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform:rotate(-45deg) scale(1); }
+  to { transform:rotate(-45deg) scale(1.2); }
+}
+
+.candle.out .flame { display:none; }
+
+.smoke {
+  position:absolute;
+  top:-23px;
+  left:2px;
+  color:#aaa;
+  font-size:16px;
+  animation:smokeUp .8s forwards;
+  pointer-events:none;
+}
+
+@keyframes smokeUp {
+  to { transform:translateY(-25px); opacity:0; }
+}
+
+#candleCount {
+  font-family:'Caveat',cursive;
+  font-size:24px;
+}
+
+/* KNIFE DRAG */
+
+.cut-instructions {
+  font-family:'Caveat',cursive;
+  font-size:25px;
+}
+
+.cut-board {
+  position:relative;
+  max-width:380px;
+  width:95%;
+  margin:20px auto;
+  padding:12px;
+  background:#f3dfca;
+  border-radius:15px;
+  touch-action:none;
+  user-select:none;
+}
+
+.knife-cake {
+  position:relative;
+  height:165px;
+  background:
+    radial-gradient(ellipse at top,#fff0dc 0 35%,transparent 36%),
+    linear-gradient(#f9e9d5 0 25%,#e6a3a0 26% 35%,#fff0dc 36%);
+  border:3px solid #d89b91;
+  border-radius:50% 50% 12px 12px / 35% 35% 10px 10px;
+  box-shadow:inset 0 -12px #e5b4a6;
+  overflow:hidden;
+}
+
+.cut-line {
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:3px;
+  background:#a8323b;
+  opacity:0;
+  pointer-events:none;
+}
+
+.knife {
+  position:fixed;
+  z-index:40;
+  display:none;
+  pointer-events:none;
+  font-size:43px;
+  transform:rotate(-40deg);
+  filter:drop-shadow(2px 3px 2px #555);
+}
+
+.cut-board.sliced .knife-cake {
+  animation:splitCake .8s forwards;
+}
+
+.cut-board.sliced .cut-line { opacity:1; }
+
+.confetti {
+  font-size:32px;
+  animation:appear .7s infinite alternate;
+}
+
+/* SCRAPBOOK */
+
+.memories {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  max-width:650px;
+  margin:25px auto;
+}
+
+.memory {
+  background:white;
+  padding:12px;
+  box-shadow:0 4px 12px #70242c20;
+  cursor:pointer;
+  transform:rotate(-2deg);
+}
+
+.memory:nth-child(even) { transform:rotate(2deg); }
+
+.memory .photo {
+  width:100%;
+  height:125px;
+  margin:0 auto 10px;
+  border:4px solid white;
+}
+
+.letter {
+  font-family:'Caveat',cursive;
+  font-size:25px;
+  text-align:left;
+  line-height:1.5;
+}
+
+.home,.music-button {
+  position:fixed;
+  bottom:12px;
+  z-index:20;
+  border-radius:25px;
+  padding:10px 15px;
+}
+
+.home {
+  left:10px;
+  background:#fffaf0;
+  color:var(--red);
+  border:1px solid var(--red);
+}
+
+.music-button { right:10px; }
+
+@media(max-width:420px) {
+  .wish-board { gap:8px; }
+  .wish-note { min-height:90px; font-size:19px; }
+  .page { padding-left:10px; padding-right:10px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<section id="opening" class="page active">
+  <p class="small">A little surprise is waiting...</p>
+  <h1>For Bhondu ♡</h1>
+  <p>Your special day deserves something special.</p>
+
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="ribbon"></div>
+    <div class="bow">🎀</div>
+  </div>
+
+  <p class="small">Tap the ribbon to open ♡</p>
+</section>
+
+<!-- BIRTHDAY CARD -->
+<section id="birthday" class="page">
+  <p class="small">A little birthday magic...</p>
+
+  <div class="paper check">
+    <h1 style="color:#a8323b">HAPPY BIRTHDAY</h1>
+    <div class="balloon">18</div>
+
+    <div class="photo">YOUR PHOTO HERE</div>
+
+    <h2>BHONDU ♡</h2>
+    <p class="small">Made with lots of memories.</p>
+  </div>
+
+  <button onclick="showPage('inside')">Open your card ♡</button>
+</section>
+
+<!-- INSIDE CARD -->
+<section id="inside" class="page">
+  <h1>Little pieces of us ♡</h1>
+
+  <div class="paper">
+    <div class="heart-grid">
+      <div class="photo">Photo 1</div>
+      <div class="photo">Photo 2</div>
+      <div class="photo">Photo 3</div>
+      <div class="photo">Photo 4</div>
+    </div>
+    <p class="small">Every picture has a story.</p>
+  </div>
+
+  <div class="paper">
+    <h2>A little note</h2>
+    <p>Your personal message goes here...</p>
+  </div>
+
+  <button onclick="showPage('wishes')">18 little wishes for you →</button>
+</section>
+
+<!-- 18 WISHES -->
+<section id="wishes" class="page">
+  <p class="small">A little wish, hidden in every note...</p>
+  <h1>18 Wishes for You ♡</h1>
+  <p>Tap each little note to unfold your wish.</p>
+
+  <div id="openedCount">0 / 18 wishes opened</div>
+
+  <div class="wish-board" id="wishBoard"></div>
+
+  <p class="small" id="wishProgress">
+    Eighteen little notes are waiting for you.
+  </p>
+
+  <button id="toCake" style="display:none" onclick="showPage('cake')">
+    Now, let's celebrate! 🎂
+  </button>
+</section>
+
+<!-- WISH POPUP -->
+<div class="modal" id="wishModal">
+  <div class="modal-paper">
+    <p id="wishNumber" class="small">A wish for you ♡</p>
+    <p id="wishText"></p>
+    <button onclick="closeWish()">Keep this wish ♡</button>
+  </div>
+</div>
+
+<!-- CAKE WITH 18 CANDLES -->
+<section id="cake" class="page">
+  <p class="small">Now make your birthday wish...</p>
+  <h1>Your 18 candles! 🎂</h1>
+  <p>Tap each candle individually to blow it out.</p>
+
+  <div class="cake-area" id="cakeArea">
+    <div class="cake-body" id="cakeBody">
+      <div class="cake-half left"></div>
+      <div class="cake-half right"></div>
+      <div id="candles"></div>
+    </div>
+    <div class="plate"></div>
+  </div>
+
+  <div id="candleCount">0 / 18 candles blown out</div>
+  <p id="candleMessage" class="small">One candle at a time! ♡</p>
+
+  <button id="toCut" style="display:none" onclick="showPage('cutting')">
+    Pick up your cake knife →
+  </button>
+</section>
+
+<!-- CAKE CUTTING -->
+<section id="cutting" class="page">
+  <p class="small">The birthday cake is waiting...</p>
+  <h1>Time to cut the cake!</h1>
+
+  <p class="cut-instructions">
+    Drag your finger across the cake to cut it. ♡
+  </p>
+
+  <div class="cut-board" id="cutBoard">
+    <div class="knife-cake">
+      <div class="cut-line" id="cutLine"></div>
+    </div>
+  </div>
+
+  <div class="knife" id="knife">🔪</div>
+
+  <p id="cutMessage" class="small">
+    Start from one side and slide across!
+  </p>
+
+  <button id="afterCut" style="display:none" onclick="showPage('scrapbook')">
+    Continue to your scrapbook →
+  </button>
+</section>
+
+<!-- SCRAPBOOK -->
+<section id="scrapbook" class="page">
+  <p class="small">A book full of little moments</p>
+  <h1>Our Scrapbook ♡</h1>
+
+  <div class="paper check">
+    <h2>Chapter 01</h2>
+    <p>All the memories that deserve their own little corner.</p>
+    <button onclick="showPage('memories')">Turn the page →</button>
+  </div>
+
+  <div class="paper">
+    <h2>Little things</h2>
+    <p>Some moments are too special to be forgotten.</p>
+    <button onclick="showPage('letter')">Read a letter ♡</button>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories" class="page">
+  <h1>Our Little Timeline</h1>
+  <p class="small">A few moments worth keeping...</p>
+
+  <div class="memories">
+    <div class="memory" onclick="showMemory('Memory one: Add your story here!')">
+      <div class="photo">Photo 1</div>
+      <p>Memory One ♡</p>
+    </div>
+
+    <div class="memory" onclick="showMemory('Memory two: Add your story here!')">
+      <div class="photo">Photo 2</div>
+      <p>Memory Two ♡</p>
+    </div>
+
+    <div class="memory" onclick="showMemory('Memory three: Add your story here!')">
+      <div class="photo">Photo 3</div>
+      <p>Memory Three ♡</p>
+    </div>
+
+    <div class="memory" onclick="showMemory('Memory four: Add your story here!')">
+      <div class="photo">Photo 4</div>
+      <p>Memory Four ♡</p>
+    </div>
+  </div>
+
+  <div class="paper" id="memoryNote">
+    Tap a memory card to read its story.
+  </div>
+
+  <button onclick="showPage('letter')">Next chapter →</button>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="page">
+  <p class="small">A letter, just for you...</p>
+  <h1>Dear Bhondu ♡</h1>
+
+  <div class="paper letter">
+    <p>To my favourite person,</p>
+    <p>Your personal birthday letter goes here.</p>
+    <p>Add your favourite memories, little jokes and wishes for his year ahead.</p>
+    <p>Happy Birthday! ♡</p>
+  </div>
+
+  <button onclick="showPage('secret')">One last surprise →</button>
+</section>
+
+<!-- SECRET ENVELOPE -->
+<section id="secret" class="page">
+  <p class="small">Before you go...</p>
+  <h1>One last thing for you ♡</h1>
+
+  <div class="envelope" onclick="revealGift()">
+    <div class="bow">💌</div>
+  </div>
+
+  <p id="secretMessage">Tap to open your secret envelope.</p>
+
+  <button id="giftButton" style="display:none" onclick="openGift()">
+    OPEN YOUR SECRET GIFT ♡
+  </button>
+</section>
+
+<button class="home" onclick="showPage('opening')">⌂ Home</button>
+<button class="music-button" onclick="toggleMusic()" id="musicBtn">♫ Play Music</button>
+
+<audio id="music" loop></audio>
+
+<script>
+
+// PERSONAL LINKS
+const DRIVE_LINK = "PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE";
+
+// YOUR 18 WISHES
+const wishes = [
+  "May this year bring you endless happiness. ♡",
+  "May all your little dreams come true.",
+  "I hope you always find reasons to smile.",
+  "Never stop being your wonderfully unique self.",
+  "May you achieve everything you work for.",
+  "I wish you countless beautiful memories.",
+  "May life surprise you in the sweetest ways.",
+  "Keep laughing at your own silly jokes.",
+  "I hope you always feel appreciated.",
+  "May every new chapter be better than the last.",
+  "Never lose your curiosity and excitement.",
+  "I wish you peace on difficult days.",
+  "May you always have something to look forward to.",
+  "Keep chasing the things that make you happy.",
+  "May you meet wonderful opportunities.",
+  "I hope your favourite people stay close.",
+  "You deserve a year full of good moments.",
+  "And most importantly, have the happiest 18th birthday! ♡"
+];
+
+let openedWishes = new Set();
+let blownCandles = new Set();
+let giftRevealed = false;
+let cakeIsCut = false;
+
+// PAGE NAVIGATION
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// OPEN ENVELOPE
+function openEnvelope() {
+  showPage('birthday');
+}
+
+// BUILD WISH NOTES
+const wishBoard = document.getElementById('wishBoard');
+
+wishes.forEach((wish,index) => {
+  const note = document.createElement('button');
+  note.className = 'wish-note';
+  note.innerHTML = '<span>💌</span> Wish ' + (index+1);
+
+  note.addEventListener('click', () => openWish(index,note));
+  wishBoard.appendChild(note);
+});
+
+function openWish(index,note) {
+  document.getElementById('wishNumber').textContent =
+    'Wish number ' + (index+1) + ' of 18 ♡';
+
+  document.getElementById('wishText').textContent = wishes[index];
+
+  document.getElementById('wishModal').classList.add('show');
+
+  if (!openedWishes.has(index)) {
+    openedWishes.add(index);
+    note.classList.add('opened');
+    note.innerHTML = '<span>♡</span> Opened';
+    updateWishCount();
+  }
+}
+
+function closeWish() {
+  document.getElementById('wishModal').classList.remove('show');
+}
+
+function updateWishCount() {
+  const count = openedWishes.size;
+
+  document.getElementById('openedCount').textContent =
+    count + ' / 18 wishes opened';
+
+  if (count === 18) {
+    document.getElementById('wishProgress').textContent =
+      'You opened all 18 wishes! Keep every single one close. ♡';
+
+    document.getElementById('toCake').style.display = 'inline-block';
+  }
+}
+
+// BUILD 18 CANDLES
+const candlesContainer = document.getElementById('candles');
+
+const candlePositions = [
+  [18,30],[31,24],[44,22],[57,22],[70,24],[83,30],
+  [13,49],[28,45],[42,43],[57,43],[72,45],[87,49],
+  [18,68],[31,66],[44,65],[57,65],[70,66],[83,68]
+];
+
+candlePositions.forEach((position,index) => {
+  const candle = document.createElement('button');
+  candle.className = 'candle';
+  candle.style.left = position[0] + '%';
+  candle.style.top = position[1] + '%';
+  candle.setAttribute('aria-label','Blow out candle ' + (index+1));
+
+  candle.innerHTML = '<span class="flame"></span>';
+
+  candle.addEventListener('click', () => blowCandle(index,candle));
+
+  candlesContainer.appendChild(candle);
+});
+
+function blowCandle(index,candle) {
+  if (blownCandles.has(index)) return;
+
+  blownCandles.add(index);
+  candle.classList.add('out');
+
+  const smoke = document.createElement('span');
+  smoke.className = 'smoke';
+  smoke.textContent = '〰';
+  candle.appendChild(smoke);
+
+  setTimeout(() => smoke.remove(),900);
+
+  const count = blownCandles.size;
+
+  document.getElementById('candleCount').textContent =
+    count + ' / 18 candles blown out';
+
+  if (count === 18) {
+    document.getElementById('candleMessage').textContent =
+      'All 18 candles are out! Your wish is yours to keep. ♡';
+
+    document.getElementById('toCut').style.display = 'inline-block';
+  }
+}
+
+// KNIFE DRAG INTERACTION
+const cutBoard = document.getElementById('cutBoard');
+const knife = document.getElementById('knife');
+const cutLine = document.getElementById('cutLine');
+
+let dragging = false;
+let startX = 0;
+let startY = 0;
+let currentX = 0;
+let currentY = 0;
+
+cutBoard.addEventListener('pointerdown', event => {
+  if (cakeIsCut) return;
+
+  dragging = true;
+  startX = event.clientX;
+  startY = event.clientY;
+  currentX = startX;
+  currentY = startY;
+
+  knife.style.display = 'block';
+  knife.style.left = currentX + 'px';
+  knife.style.top = currentY + 'px';
+
+  cutBoard.setPointerCapture(event.pointerId);
+});
+
+cutBoard.addEventListener('pointermove', event => {
+  if (!dragging) return;
+
+  currentX = event.clientX;
+  currentY = event.clientY;
+
+  knife.style.left = currentX + 'px';
+  knife.style.top = currentY + 'px';
+
+  const rect = cutBoard.getBoundingClientRect();
+  const relativeX = Math.min(100,Math.max(0,
+    ((currentX - rect.left)/rect.width)*100
+  ));
+
+  cutLine.style.left = relativeX + '%';
+  cutLine.style.opacity = 1;
+});
+
+cutBoard.addEventListener('pointerup', () => {
+  if (!dragging) return;
+
+  dragging = false;
+  knife.style.display = 'none';
+
+  const horizontalDistance = Math.abs(currentX-startX);
+  const verticalDistance = Math.abs(currentY-startY);
+
+  if (horizontalDistance > cutBoard.clientWidth*0.42 &&
+      verticalDistance < 95) {
+    completeCakeCut();
+  } else {
+    document.getElementById('cutMessage').textContent =
+      'Try sliding the knife further across the cake! ♡';
+    cutLine.style.opacity = 0;
+  }
+});
+
+cutBoard.addEventListener('pointercancel', () => {
+  dragging = false;
+  knife.style.display = 'none';
+});
+
+function completeCakeCut() {
+  if (cakeIsCut) return;
+
+  cakeIsCut = true;
+  cutBoard.classList.add('sliced');
+
+  document.getElementById('cutMessage').innerHTML =
+    'YOU DID IT! HAPPY 18TH BIRTHDAY! ♡';
+
+  document.getElementById('afterCut').style.display = 'inline-block';
+
+  const celebration = document.createElement('div');
+  celebration.className = 'confetti';
+  celebration.innerHTML = '🎉 🎊 ✨ 🎂 🎊 🎉';
+  cutBoard.after(celebration);
+}
+
+// MEMORY CARDS
+function showMemory(message) {
+  document.getElementById('memoryNote').innerHTML =
+    '<p class="small">' + message + '</p>';
+}
+
+// SECRET ENVELOPE
+function revealGift() {
+  if (giftRevealed) return;
+
+  giftRevealed = true;
+
+  document.getElementById('secretMessage').textContent =
+    'A little something I saved just for you. ♡';
+
+  document.getElementById('giftButton').style.display = 'inline-block';
+}
+
+function openGift() {
+  if (DRIVE_LINK === 'PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE') {
+    alert('Your Google Drive link will be added later!');
+    return;
+  }
+
+  window.open(DRIVE_LINK,'_blank','noopener');
+}
+
+// MUSIC
+function toggleMusic() {
+  const music = document.getElementById('music');
+  const button = document.getElementById('musicBtn');
+
+  if (!music.src && !music.querySelector('source')) {
+    alert('Your chosen song will be added later!');
+    return;
+  }
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = '♫ Pause Music';
+    }).catch(() => {
+      alert('Please check your music file.');
+    });
+  } else {
+    music.pause();
+    button.textContent = '♫ Play Music';
+  }
+}
+
+</script>
+</body>
+</html>
